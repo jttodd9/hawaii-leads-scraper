@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+maps_cache.json
+run_log.txt
+*.env
+.env
+tmpclaude*
