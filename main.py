@@ -10,6 +10,9 @@ import json
 import os
 import sys
 import time
+
+# Fix Unicode output on Windows
+sys.stdout.reconfigure(encoding="utf-8")
 from maps_scraper import scrape_all_maps_leads
 from email_scraper import scrape_emails
 from export import save_to_excel
@@ -47,6 +50,11 @@ def main():
     # ── Step 2: Scrape emails from business websites ────────────────────────
     print("\n>>  STEP 2 / 3 -- Scraping emails from business websites...\n")
     leads = scrape_emails(leads)
+
+    # Save emails back into the cache JSON
+    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump(leads, f, indent=2, ensure_ascii=False)
+    print(f"   Updated {CACHE_FILE} with emails.")
 
     # ── Step 3: Export to Excel ─────────────────────────────────────────────
     print("\n>>  STEP 3 / 3 -- Exporting to Excel...\n")
